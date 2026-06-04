@@ -1,0 +1,50 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/profile/profile",
+    "pages/map/map",
+    "pages/bbs/bbs"
+  ],
+  "window": {
+    "navigationBarTitleText": "无障碍之路",
+    "navigationBarBackgroundColor": "#66CDAA",
+    "enablePullDownRefresh": false,
+    "backgroundColor": "#efefef"
+  },
+"tabBar": {
+  "borderStyle":"white",
+  "color": "#666",
+  "selectedColor": "#f3514f",
+  "position": "bottom",
+  "list": [
+    {
+      "text": "首页",
+      "pagePath": "pages/index/index",
+      "iconPath": "/asserts/tabbar/home.png",
+      "selectedIconPath": "/asserts/tabbar/home-active.png"
+    },
+    {
+      "text": "地图",
+      "pagePath": "pages/map/map",
+      "iconPath": "/asserts/tabbar/map.png",
+      "selectedIconPath": "/asserts/tabbar/map-active.png"
+    },
+    {
+      "text": "论坛",
+      "pagePath": "pages/bbs/bbs",
+      "iconPath": "/asserts/tabbar/bbs.png",
+      "selectedIconPath": "/asserts/tabbar/bbs-active.png"
+    },
+    {
+      "text": "我",
+      "pagePath": "pages/profile/profile",
+      "iconPath": "/asserts/tabbar/profile.png",
+      "selectedIconPath": "/asserts/tabbar/profile-active.png"
+    }
+  ]
+},
+
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}
