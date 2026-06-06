@@ -10,5 +10,8 @@ $RECYCLE.BIN/
 .TemporaryItems
 .Trashes
 
+# Claude Code
+.claude/
+
 # Node.js
 node_modules/
