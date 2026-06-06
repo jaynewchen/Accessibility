@@ -10,11 +10,17 @@
     markers="{{markers}}"
     show-location
     bindtap="onMapTap"
+    bindregionchange="onRegionChange"
   >
   </map>
 
+  <!-- 地图中心准星 -->
+  <view class="map-crosshair">
+    <view class="crosshair-pin"></view>
+  </view>
+
   <!-- 搜索栏 -->
-  <view class="search-bar">
+  <view class="search-bar" bindtap="onSearchTap">
     <view class="search-input">
       <text class="search-icon">🔍</text>
       <text class="search-placeholder">搜索地点</text>
@@ -25,6 +31,11 @@
   <view class="nav-btn" bindtap="startNavigation">
     <text class="nav-icon">🧭</text>
     <text class="nav-text">导航</text>
+  </view>
+
+  <!-- 当前位置提示 -->
+  <view class="coord-tip" wx:if="{{selectedPoint}}">
+    <text>已选: {{selectedPoint.latitude.toFixed(4)}}, {{selectedPoint.longitude.toFixed(4)}}</text>
   </view>
 
   <!-- 底部操作栏 -->
@@ -39,6 +50,30 @@
     </button>
   </view>
 
+  <!-- 搜索弹窗 -->
+  <view class="modal-overlay" wx:if="{{showSearchModal}}" bindtap="closeSearchModal">
+    <view class="modal-content" catchtap="noop">
+      <view class="modal-header">
+        <text class="modal-title">搜索地点</text>
+        <text class="modal-close" bindtap="closeSearchModal">✕</text>
+      </view>
+      <view class="modal-body">
+        <view class="search-box">
+          <input
+            class="search-box-input"
+            placeholder="输入地点名称搜索"
+            value="{{searchKeyword}}"
+            bindinput="onSearchInput"
+            confirm-type="search"
+            bindconfirm="doSearch"
+            focus
+          />
+          <button class="search-box-btn" bindtap="doSearch">搜索</button>
+        </view>
+      </view>
+    </view>
+  </view>
+
   <!-- 求助弹窗 -->
   <view class="modal-overlay" wx:if="{{showHelpModal}}" bindtap="closeHelpModal">
     <view class="modal-content" catchtap="noop">
@@ -50,7 +85,13 @@
         <view class="form-group">
           <text class="form-label">求助类型（可多选）</text>
           <view class="tag-grid">
-            <view class="tag-item" wx:for="{{helpTypes}}" wx:key="*this">
+            <view
+              wx:for="{{helpTypes}}"
+              wx:key="*this"
+              class="tag-item {{selectedHelpTypes.indexOf(item) > -1 ? 'selected' : ''}}"
+              data-index="{{index}}"
+              bindtap="toggleHelpType"
+            >
               <text>{{item}}</text>
             </view>
           </view>
@@ -60,11 +101,11 @@
           <textarea class="form-textarea" placeholder="请详细描述您需要了解的设施情况..." maxlength="500" />
         </view>
         <view wx:if="{{selectedPoint}}" class="form-group">
-          <text class="form-label">已选位置</text>
+          <text class="form-label">已选位置（拖动地图中心准星选点）</text>
           <text class="form-location">{{selectedPoint.latitude.toFixed(4)}}, {{selectedPoint.longitude.toFixed(4)}}</text>
         </view>
         <view wx:else class="form-group">
-          <text class="form-hint">请在地图上点击选择求助地点</text>
+          <text class="form-hint">请拖动地图，将准星对准求助地点</text>
         </view>
       </view>
       <view class="modal-footer">
@@ -73,7 +114,7 @@
     </view>
   </view>
 
-  <!-- 点灯弹窗（附近求助任务列表） -->
+  <!-- 点灯弹窗 -->
   <view class="modal-overlay" wx:if="{{showLightModal}}" bindtap="closeLightModal">
     <view class="modal-content" catchtap="noop">
       <view class="modal-header">

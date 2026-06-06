@@ -4,7 +4,9 @@
     "pages/map/map",
     "pages/medals/medals",
     "pages/bbs/bbs",
-    "pages/profile/profile"
+    "pages/bbs/create/create",
+    "pages/profile/profile",
+    "pages/profile/history/history"
   ],
   "window": {
     "navigationBarTitleText": "点亮灯途",

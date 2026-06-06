@@ -14,6 +14,40 @@ page {
   height: 100%;
 }
 
+/* 地图中心准星 */
+.map-crosshair {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  pointer-events: none;
+}
+
+.crosshair-pin {
+  width: 32rpx;
+  height: 32rpx;
+  border: 4rpx solid #f3514f;
+  border-radius: 50% 50% 50% 0;
+  background: rgba(243, 81, 79, 0.3);
+  transform: rotate(-45deg);
+  margin-top: -16rpx;
+}
+
+/* 坐标提示 */
+.coord-tip {
+  position: absolute;
+  bottom: 140rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  background: rgba(0,0,0,0.7);
+  color: #fff;
+  font-size: 22rpx;
+  padding: 10rpx 24rpx;
+  border-radius: 30rpx;
+}
+
 /* 搜索栏 */
 .search-bar {
   position: absolute;
@@ -33,11 +67,38 @@ page {
 }
 
 .search-icon { font-size: 28rpx; margin-right: 12rpx; }
+.search-placeholder { font-size: 26rpx; color: #bbb; }
 
-.search-placeholder {
-  font-size: 26rpx;
-  color: #bbb;
+/* 搜索弹窗 */
+.search-box {
+  display: flex;
+  gap: 16rpx;
+  align-items: center;
 }
+
+.search-box-input {
+  flex: 1;
+  height: 72rpx;
+  background: #f7f7f7;
+  border-radius: 36rpx;
+  padding: 0 28rpx;
+  font-size: 28rpx;
+}
+
+.search-box-btn {
+  width: 120rpx;
+  height: 72rpx;
+  background: #66CDAA;
+  color: #fff;
+  border-radius: 36rpx;
+  font-size: 26rpx;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.search-box-btn::after { border: none; }
 
 /* 导航按钮 */
 .nav-btn {
@@ -88,13 +149,8 @@ page {
 
 .action-btn::after { border: none; }
 
-.light-btn {
-  background: linear-gradient(135deg, #FF9800, #FFB74D);
-}
-
-.help-btn {
-  background: linear-gradient(135deg, #2196F3, #64B5F6);
-}
+.light-btn { background: linear-gradient(135deg, #FF9800, #FFB74D); }
+.help-btn { background: linear-gradient(135deg, #2196F3, #64B5F6); }
 
 .action-icon { font-size: 32rpx; margin-right: 10rpx; }
 .action-text { font-weight: bold; }
@@ -162,6 +218,13 @@ page {
   font-size: 22rpx;
   padding: 10rpx 20rpx;
   border-radius: 20rpx;
+  transition: all 0.2s;
+}
+
+.tag-item.selected {
+  background: #66CDAA;
+  color: #fff;
+  border-color: #66CDAA;
 }
 
 .form-textarea {

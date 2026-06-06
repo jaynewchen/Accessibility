@@ -6,8 +6,12 @@
   <view class="user-card">
     <view class="user-bg"></view>
     <view class="user-info">
-      <view class="user-avatar">
-        <text class="avatar-text">{{userInfo.nickName[0]}}</text>
+      <view class="user-avatar" bindtap="onAvatarTap">
+        <image wx:if="{{userInfo.avatar}}" class="avatar-img" src="{{userInfo.avatar}}" mode="aspectFill" />
+        <text wx:else class="avatar-text">{{userInfo.nickName[0]}}</text>
+        <view class="avatar-edit-hint">
+          <text>📷</text>
+        </view>
       </view>
       <view class="user-detail">
         <text class="user-name">{{userInfo.nickName}}</text>

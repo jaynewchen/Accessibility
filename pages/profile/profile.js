@@ -10,9 +10,9 @@ Page({
     checkinStreak: 0,
     menuItems: [
       { icon: '🏅', title: '勋章收藏夹', desc: '查看你获得的所有勋章', url: '/pages/medals/medals' },
-      { icon: '💡', title: '我的点灯', desc: '你帮助完成的点灯任务', url: '' },
-      { icon: '🙏', title: '我的求助', desc: '你发布的求助任务', url: '' },
-      { icon: '📝', title: '我的帖子', desc: '论坛发帖与回帖记录', url: '' }
+      { icon: '💡', title: '我的点灯', desc: '你帮助完成的点灯任务', url: '/pages/profile/history/history?type=lights' },
+      { icon: '🙏', title: '我的求助', desc: '你发布的求助任务', url: '/pages/profile/history/history?type=helps' },
+      { icon: '📝', title: '我的帖子', desc: '论坛发帖与回帖记录', url: '/pages/profile/history/history?type=posts' }
     ],
     // 积分概览
     scoreSummary: [
@@ -35,8 +35,10 @@ Page({
   loadUserData() {
     const checkinDays = wx.getStorageSync('checkinDays') || 0
     const checkinStreak = wx.getStorageSync('continuousDays') || 0
+    const avatar = wx.getStorageSync('userAvatar') || ''
     this.setData({
       'userInfo.checkinDays': checkinDays,
+      'userInfo.avatar': avatar,
       checkinStreak
     })
   },
@@ -97,7 +99,26 @@ Page({
       wx.showToast({ title: '功能开发中', icon: 'none' })
       return
     }
-    wx.switchTab({ url })
+    if (url.startsWith('/pages/medals')) {
+      wx.switchTab({ url })
+    } else {
+      wx.navigateTo({ url })
+    }
+  },
+
+  onAvatarTap() {
+    const that = this
+    wx.chooseMedia({
+      count: 1,
+      mediaType: ['image'],
+      sourceType: ['album', 'camera'],
+      success(res) {
+        const tempPath = res.tempFiles[0].tempFilePath
+        wx.setStorageSync('userAvatar', tempPath)
+        that.setData({ 'userInfo.avatar': tempPath })
+        wx.showToast({ title: '头像已更新', icon: 'success' })
+      }
+    })
   },
 
   goToMedals() {

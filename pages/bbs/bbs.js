@@ -85,6 +85,15 @@ Page({
   },
 
   createPost() {
-    wx.showToast({ title: '发帖功能开发中', icon: 'none' })
+    wx.navigateTo({ url: '/pages/bbs/create/create' })
+  },
+
+  onShow() {
+    // 加载用户自己发的帖子
+    const myPosts = wx.getStorageSync('myPosts') || []
+    if (myPosts.length > 0) {
+      const allPosts = [...myPosts, ...this.data.posts]
+      this.setData({ posts: allPosts })
+    }
   }
 })

@@ -13,5 +13,8 @@ $RECYCLE.BIN/
 # Claude Code
 .claude/
 
+# Debug logs
+DEBUG/
+
 # Node.js
 node_modules/

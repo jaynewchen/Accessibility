@@ -1,0 +1,50 @@
+<navigation-bar title="发帖" back color="white" background="#66CDAA"></navigation-bar>
+
+<view class="page">
+  <!-- 标题 -->
+  <view class="form-section">
+    <input
+      class="title-input"
+      placeholder="请输入标题"
+      value="{{title}}"
+      bindinput="onTitleInput"
+      maxlength="50"
+      focus
+    />
+  </view>
+
+  <!-- 分类选择 -->
+  <view class="form-section">
+    <text class="section-label">选择分类</text>
+    <view class="category-row">
+      <view
+        wx:for="{{categories}}"
+        wx:key="*this"
+        class="cat-item {{category === item ? 'selected' : ''}}"
+        data-cat="{{item}}"
+        bindtap="selectCategory"
+      >
+        <text>{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 正文 -->
+  <view class="form-section content-section">
+    <textarea
+      class="content-textarea"
+      placeholder="分享你的出行经验或提出你的问题..."
+      value="{{content}}"
+      bindinput="onContentInput"
+      maxlength="2000"
+      auto-height
+      show-confirm-bar="{{false}}"
+    />
+    <text class="word-count">{{content.length}}/2000</text>
+  </view>
+
+  <!-- 提交 -->
+  <view class="submit-section">
+    <button class="submit-btn" bindtap="submitPost">发布</button>
+  </view>
+</view>
