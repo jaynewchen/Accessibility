@@ -1,2 +1,71 @@
-<!--pages/bbs/bbs.wxml-->
-<text>pages/bbs/bbs.wxml</text>
+<navigation-bar title="论坛" back="{{false}}" color="white" background="#66CDAA"></navigation-bar>
+
+<view class="page">
+  <!-- 分类标签 -->
+  <scroll-view class="category-bar" scroll-x enhanced show-scrollbar="{{false}}">
+    <view class="category-inner">
+      <view
+        wx:for="{{categories}}"
+        wx:key="id"
+        class="category-item {{item.active ? 'active' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="switchCategory"
+      >
+        <text>{{item.name}}</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 帖子列表 -->
+  <scroll-view class="post-list" scroll-y enhanced show-scrollbar="{{false}}">
+    <view class="post-card" wx:for="{{posts}}" wx:key="id" bindtap="goToPost">
+      <view wx:if="{{item.pinned}}" class="pinned-badge">
+        <text class="pinned-icon">📌</text>
+        <text class="pinned-text">置顶</text>
+      </view>
+
+      <view class="post-header">
+        <view class="post-author">
+          <view class="author-avatar">
+            <text class="avatar-placeholder">{{item.author[0]}}</text>
+          </view>
+          <view class="author-info">
+            <text class="author-name">{{item.author}}</text>
+            <text class="post-time">{{item.time}}</text>
+          </view>
+        </view>
+        <view class="post-tag">{{item.tag}}</view>
+      </view>
+
+      <view class="post-body">
+        <text class="post-title">{{item.title}}</text>
+        <text class="post-excerpt">{{item.content}}</text>
+      </view>
+
+      <view class="post-footer">
+        <view class="post-stat">
+          <text class="stat-icon">👁</text>
+          <text class="stat-num">{{item.views}}</text>
+        </view>
+        <view class="post-stat">
+          <text class="stat-icon">❤</text>
+          <text class="stat-num">{{item.likes}}</text>
+        </view>
+        <view class="post-stat">
+          <text class="stat-icon">💬</text>
+          <text class="stat-num">{{item.comments}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="load-more">
+      <text class="load-text">— 加载更多 —</text>
+    </view>
+    <view class="bottom-safe"></view>
+  </scroll-view>
+
+  <!-- 发帖按钮 -->
+  <view class="fab" bindtap="createPost">
+    <text class="fab-icon">✏️</text>
+  </view>
+</view>

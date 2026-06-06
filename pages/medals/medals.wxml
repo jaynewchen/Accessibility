@@ -1,0 +1,67 @@
+<navigation-bar title="勋章收藏夹" back="{{false}}" color="white" background="#66CDAA"></navigation-bar>
+
+<view class="page">
+  <!-- 系列切换 -->
+  <scroll-view class="series-tabs" scroll-x>
+    <view class="tabs-inner">
+      <view
+        wx:for="{{medalSeries}}"
+        wx:key="name"
+        class="tab-item {{activeSeries === index ? 'active' : ''}}"
+        data-index="{{index}}"
+        bindtap="switchSeries"
+      >
+        <text class="tab-icon">{{item.icon}}</text>
+        <text class="tab-name">{{item.name}}</text>
+        <text class="tab-points">{{item.points}}分</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 当前系列详情 -->
+  <view class="series-detail" wx:if="{{medalSeries[activeSeries]}}">
+    <view class="series-header">
+      <text class="series-icon">{{medalSeries[activeSeries].icon}}</text>
+      <view class="series-info">
+        <text class="series-name">{{medalSeries[activeSeries].name}}系列</text>
+        <text class="series-desc">{{medalSeries[activeSeries].desc}}</text>
+      </view>
+    </view>
+
+    <!-- 进度条 -->
+    <view class="progress-section">
+      <view class="progress-bar">
+        <view class="progress-fill" style="width: {{medalSeries[activeSeries].points / 2000 * 100}}%"></view>
+      </view>
+      <text class="progress-text">{{medalSeries[activeSeries].points}} / 2000</text>
+    </view>
+
+    <!-- 勋章列表 -->
+    <view class="medal-grid">
+      <view
+        wx:for="{{medalSeries[activeSeries].levels}}"
+        wx:key="level"
+        class="medal-card {{item.earned ? 'earned' : 'locked'}}"
+      >
+        <view class="medal-img-wrap">
+          <image class="medal-img" src="{{item.img}}" mode="aspectFit" lazy-load />
+          <view wx:if="{{!item.earned}}" class="medal-lock">
+            <text class="lock-icon">🔒</text>
+          </view>
+          <view wx:if="{{item.earned}}" class="medal-shine"></view>
+        </view>
+        <view class="medal-info">
+          <text class="medal-level">Lv.{{item.level}}</text>
+          <text class="medal-name">{{item.name}}</text>
+          <text class="medal-score">{{item.score}}分</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态提示 -->
+  <view class="empty-tip" wx:if="{{!medalSeries.length}}">
+    <text class="empty-icon">🏅</text>
+    <text class="empty-text">还没有勋章系列数据</text>
+  </view>
+</view>

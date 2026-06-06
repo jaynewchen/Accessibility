@@ -1,0 +1,220 @@
+page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f5f5f5;
+}
+
+.page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* 系列切换 */
+.series-tabs {
+  background: #fff;
+  white-space: nowrap;
+  border-bottom: 1rpx solid #eee;
+}
+
+.tabs-inner {
+  display: flex;
+  padding: 20rpx;
+}
+
+.tab-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16rpx 32rpx;
+  margin-right: 16rpx;
+  border-radius: 16rpx;
+  background: #f7f7f7;
+  min-width: 140rpx;
+  transition: all 0.3s;
+}
+
+.tab-item.active {
+  background: linear-gradient(135deg, #66CDAA, #3cb371);
+  color: #fff;
+}
+
+.tab-icon { font-size: 36rpx; margin-bottom: 8rpx; }
+.tab-name { font-size: 24rpx; font-weight: bold; }
+.tab-points { font-size: 20rpx; margin-top: 4rpx; opacity: 0.7; }
+
+.tab-item.active .tab-points { color: rgba(255,255,255,0.9); }
+
+/* 系列详情 */
+.series-detail {
+  flex: 1;
+  padding: 30rpx;
+  overflow-y: auto;
+}
+
+.series-header {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  padding: 30rpx;
+  border-radius: 16rpx;
+  margin-bottom: 20rpx;
+}
+
+.series-icon { font-size: 64rpx; margin-right: 20rpx; }
+
+.series-info { flex: 1; }
+
+.series-name {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+}
+
+.series-desc {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 8rpx;
+  display: block;
+}
+
+/* 进度条 */
+.progress-section {
+  background: #fff;
+  padding: 30rpx;
+  border-radius: 16rpx;
+  margin-bottom: 20rpx;
+  display: flex;
+  align-items: center;
+}
+
+.progress-bar {
+  flex: 1;
+  height: 16rpx;
+  background: #eee;
+  border-radius: 8rpx;
+  overflow: hidden;
+  margin-right: 16rpx;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #66CDAA, #f3514f);
+  border-radius: 8rpx;
+  transition: width 0.6s ease;
+}
+
+.progress-text {
+  font-size: 22rpx;
+  color: #999;
+  white-space: nowrap;
+}
+
+/* 勋章网格 */
+.medal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20rpx;
+}
+
+.medal-card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx 20rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.3s;
+}
+
+.medal-card.earned {
+  border: 2rpx solid #ffd700;
+  box-shadow: 0 4rpx 20rpx rgba(255, 215, 0, 0.2);
+}
+
+.medal-card.locked {
+  opacity: 0.6;
+}
+
+.medal-img-wrap {
+  width: 120rpx;
+  height: 120rpx;
+  position: relative;
+  margin-bottom: 16rpx;
+}
+
+.medal-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+.medal-lock {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.3);
+  border-radius: 50%;
+}
+
+.lock-icon { font-size: 40rpx; }
+
+.medal-shine {
+  position: absolute;
+  top: -4rpx;
+  left: -4rpx;
+  right: -4rpx;
+  bottom: -4rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(255,215,0,0.6), transparent);
+  animation: shine 2s infinite;
+}
+
+@keyframes shine {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.8; }
+}
+
+.medal-info {
+  text-align: center;
+}
+
+.medal-level {
+  font-size: 20rpx;
+  color: #999;
+  display: block;
+}
+
+.medal-name {
+  font-size: 26rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+  margin: 4rpx 0;
+}
+
+.medal-score {
+  font-size: 20rpx;
+  color: #f3514f;
+  display: block;
+}
+
+/* 空状态 */
+.empty-tip {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.empty-icon { font-size: 80rpx; }
+.empty-text { font-size: 28rpx; color: #999; margin-top: 20rpx; }

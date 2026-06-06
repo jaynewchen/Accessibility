@@ -1,12 +1,13 @@
 {
   "pages": [
     "pages/index/index",
-    "pages/profile/profile",
     "pages/map/map",
-    "pages/bbs/bbs"
+    "pages/medals/medals",
+    "pages/bbs/bbs",
+    "pages/profile/profile"
   ],
   "window": {
-    "navigationBarTitleText": "无障碍之路",
+    "navigationBarTitleText": "点亮灯途",
     "navigationBarBackgroundColor": "#66CDAA",
     "enablePullDownRefresh": false,
     "backgroundColor": "#efefef"
@@ -28,6 +29,12 @@
       "pagePath": "pages/map/map",
       "iconPath": "/asserts/tabbar/map.png",
       "selectedIconPath": "/asserts/tabbar/map-active.png"
+    },
+    {
+      "text": "勋章",
+      "pagePath": "pages/medals/medals",
+      "iconPath": "/asserts/tabbar/medal.png",
+      "selectedIconPath": "/asserts/tabbar/medal-active.png"
     },
     {
       "text": "论坛",

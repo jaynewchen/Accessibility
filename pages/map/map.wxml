@@ -1,2 +1,92 @@
-<!--pages/map/map.wxml-->
-<text>pages/map/map.wxml</text>
+<navigation-bar title="地图" back="{{false}}" color="white" background="#66CDAA"></navigation-bar>
+
+<view class="page">
+  <map
+    id="mainMap"
+    class="map-container"
+    latitude="{{latitude}}"
+    longitude="{{longitude}}"
+    scale="{{scale}}"
+    markers="{{markers}}"
+    show-location
+    bindtap="onMapTap"
+  >
+  </map>
+
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <view class="search-input">
+      <text class="search-icon">🔍</text>
+      <text class="search-placeholder">搜索地点</text>
+    </view>
+  </view>
+
+  <!-- 导航按钮 -->
+  <view class="nav-btn" bindtap="startNavigation">
+    <text class="nav-icon">🧭</text>
+    <text class="nav-text">导航</text>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="action-bar">
+    <button class="action-btn light-btn" bindtap="showLightTasks">
+      <text class="action-icon">💡</text>
+      <text class="action-text">点灯</text>
+    </button>
+    <button class="action-btn help-btn" bindtap="showHelpForm">
+      <text class="action-icon">🙏</text>
+      <text class="action-text">求助</text>
+    </button>
+  </view>
+
+  <!-- 求助弹窗 -->
+  <view class="modal-overlay" wx:if="{{showHelpModal}}" bindtap="closeHelpModal">
+    <view class="modal-content" catchtap="noop">
+      <view class="modal-header">
+        <text class="modal-title">发布求助</text>
+        <text class="modal-close" bindtap="closeHelpModal">✕</text>
+      </view>
+      <view class="modal-body">
+        <view class="form-group">
+          <text class="form-label">求助类型（可多选）</text>
+          <view class="tag-grid">
+            <view class="tag-item" wx:for="{{helpTypes}}" wx:key="*this">
+              <text>{{item}}</text>
+            </view>
+          </view>
+        </view>
+        <view class="form-group">
+          <text class="form-label">补充说明</text>
+          <textarea class="form-textarea" placeholder="请详细描述您需要了解的设施情况..." maxlength="500" />
+        </view>
+        <view wx:if="{{selectedPoint}}" class="form-group">
+          <text class="form-label">已选位置</text>
+          <text class="form-location">{{selectedPoint.latitude.toFixed(4)}}, {{selectedPoint.longitude.toFixed(4)}}</text>
+        </view>
+        <view wx:else class="form-group">
+          <text class="form-hint">请在地图上点击选择求助地点</text>
+        </view>
+      </view>
+      <view class="modal-footer">
+        <button class="submit-btn">发布求助</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 点灯弹窗（附近求助任务列表） -->
+  <view class="modal-overlay" wx:if="{{showLightModal}}" bindtap="closeLightModal">
+    <view class="modal-content" catchtap="noop">
+      <view class="modal-header">
+        <text class="modal-title">附近求助</text>
+        <text class="modal-close" bindtap="closeLightModal">✕</text>
+      </view>
+      <view class="modal-body">
+        <view class="empty-state">
+          <text class="empty-icon">💡</text>
+          <text class="empty-text">附近暂无求助任务</text>
+          <text class="empty-hint">求助任务将以灯泡图标显示在地图上</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

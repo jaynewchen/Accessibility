@@ -1,2 +1,92 @@
-<!--pages/profile/profile.wxml-->
-<text>pages/profile/profile.wxml</text>
+<navigation-bar title="我" back="{{false}}" color="white" background="#66CDAA"></navigation-bar>
+
+<scroll-view class="page" scroll-y enhanced show-scrollbar="{{false}}">
+
+  <!-- 用户卡片 -->
+  <view class="user-card">
+    <view class="user-bg"></view>
+    <view class="user-info">
+      <view class="user-avatar">
+        <text class="avatar-text">{{userInfo.nickName[0]}}</text>
+      </view>
+      <view class="user-detail">
+        <text class="user-name">{{userInfo.nickName}}</text>
+        <text class="user-level">Lv.{{userInfo.level}} 初来乍到</text>
+      </view>
+    </view>
+    <view class="user-stats">
+      <view class="user-stat">
+        <text class="stat-val">{{userInfo.checkinDays}}</text>
+        <text class="stat-lbl">累计打卡</text>
+      </view>
+      <view class="user-stat">
+        <text class="stat-val">{{checkinStreak}}</text>
+        <text class="stat-lbl">连续打卡</text>
+      </view>
+      <view class="user-stat">
+        <text class="stat-val">0</text>
+        <text class="stat-lbl">勋章数</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 每日打卡 -->
+  <view class="section">
+    <view class="checkin-card">
+      <view class="checkin-left">
+        <text class="checkin-title">每日打卡</text>
+        <text class="checkin-desc">连续{{checkinStreak}}天，今日打卡可获得{{checkinStreak >= 5 ? 5 : checkinStreak + 1}}积分</text>
+      </view>
+      <button class="checkin-btn {{checkedInToday ? 'done' : ''}}" disabled="{{checkedInToday}}" bindtap="onCheckin">
+        {{checkedInToday ? '已打卡' : '打卡'}}
+      </button>
+    </view>
+  </view>
+
+  <!-- 积分概览 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">积分概览</text>
+    </view>
+    <view class="score-row">
+      <view class="score-item" wx:for="{{scoreSummary}}" wx:key="type">
+        <text class="score-icon">{{item.icon}}</text>
+        <text class="score-val">{{item.score}}</text>
+        <text class="score-lbl">{{item.type}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="section">
+    <view class="menu-list">
+      <view
+        class="menu-item"
+        wx:for="{{menuItems}}"
+        wx:key="title"
+        data-url="{{item.url}}"
+        bindtap="onMenuItemTap"
+      >
+        <view class="menu-left">
+          <text class="menu-icon">{{item.icon}}</text>
+          <view class="menu-info">
+            <text class="menu-title">{{item.title}}</text>
+            <text class="menu-desc">{{item.desc}}</text>
+          </view>
+        </view>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 关于 -->
+  <view class="section">
+    <view class="about-card">
+      <text class="about-title">点亮灯途</text>
+      <text class="about-desc">助力残障人士出行，用每一次点灯照亮他人前行的路</text>
+      <text class="about-version">v1.0.0</text>
+    </view>
+  </view>
+
+  <view class="bottom-safe"></view>
+</scroll-view>

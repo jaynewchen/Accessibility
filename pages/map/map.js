@@ -1,66 +1,77 @@
-// pages/map/map.js
 Page({
-
-  /**
-   * 页面的初始数据
-   */
   data: {
-
+    latitude: 39.9042,
+    longitude: 116.4074,
+    scale: 14,
+    markers: [],
+    helpTypes: [
+      '无障碍电梯',
+      '无障碍卫生间',
+      '轮椅坡道',
+      '盲道设施',
+      '坡道过陡',
+      '盲道被占',
+      '无坡道',
+      '无扶手'
+    ],
+    showHelpModal: false,
+    showLightModal: false,
+    selectedPoint: null
   },
 
-  /**
-   * 生命周期函数--监听页面加载
-   */
-  onLoad(options) {
-
+  onLoad() {
+    this.getCurrentLocation()
   },
 
-  /**
-   * 生命周期函数--监听页面初次渲染完成
-   */
-  onReady() {
-
+  getCurrentLocation() {
+    wx.getLocation({
+      type: 'gcj02',
+      success: (res) => {
+        this.setData({
+          latitude: res.latitude,
+          longitude: res.longitude,
+          markers: [{
+            id: 0,
+            latitude: res.latitude,
+            longitude: res.longitude,
+            iconPath: '/asserts/tabbar/map-active.png',
+            width: 30,
+            height: 30,
+            callout: { content: '我的位置', display: 'ALWAYS' }
+          }]
+        })
+      }
+    })
   },
 
-  /**
-   * 生命周期函数--监听页面显示
-   */
-  onShow() {
-
+  onMapTap(e) {
+    this.setData({
+      selectedPoint: { latitude: e.detail.latitude, longitude: e.detail.longitude }
+    })
   },
 
-  /**
-   * 生命周期函数--监听页面隐藏
-   */
-  onHide() {
-
+  showLightTasks() {
+    this.setData({ showLightModal: true })
   },
 
-  /**
-   * 生命周期函数--监听页面卸载
-   */
-  onUnload() {
-
+  showHelpForm() {
+    this.setData({ showHelpModal: true })
   },
 
-  /**
-   * 页面相关事件处理函数--监听用户下拉动作
-   */
-  onPullDownRefresh() {
-
+  closeLightModal() {
+    this.setData({ showLightModal: false })
   },
 
-  /**
-   * 页面上拉触底事件的处理函数
-   */
-  onReachBottom() {
-
+  closeHelpModal() {
+    this.setData({ showHelpModal: false })
   },
 
-  /**
-   * 用户点击右上角分享
-   */
-  onShareAppMessage() {
-
+  startNavigation() {
+    wx.showModal({
+      title: '温馨提示',
+      content: '本小程序仅提供简易的导航功能，需要全面的导航能力，请移步至专业的地图APP进行导航。',
+      showCancel: false,
+      confirmText: '我知道了'
+    })
   }
 })

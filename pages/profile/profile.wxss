@@ -1,1 +1,260 @@
-/* pages/profile/profile.wxss */
+page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f5f5f5;
+}
+
+.page { flex: 1; }
+
+/* 用户卡片 */
+.user-card {
+  margin: 20rpx;
+  border-radius: 24rpx;
+  overflow: hidden;
+  position: relative;
+}
+
+.user-bg {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(135deg, #66CDAA 0%, #3cb371 50%, #2e8b57 100%);
+}
+
+.user-bg::after {
+  content: '';
+  position: absolute;
+  top: -30%;
+  right: -20%;
+  width: 250rpx;
+  height: 250rpx;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+}
+
+.user-info {
+  position: relative;
+  z-index: 1;
+  padding: 40rpx 30rpx 20rpx;
+  display: flex;
+  align-items: center;
+}
+
+.user-avatar {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 24rpx;
+  border: 4rpx solid rgba(255,255,255,0.4);
+}
+
+.avatar-text {
+  font-size: 44rpx;
+  color: #fff;
+  font-weight: bold;
+}
+
+.user-name {
+  font-size: 36rpx;
+  color: #fff;
+  font-weight: bold;
+  display: block;
+}
+
+.user-level {
+  font-size: 22rpx;
+  color: rgba(255,255,255,0.8);
+  display: block;
+  margin-top: 4rpx;
+}
+
+.user-stats {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  padding: 0 30rpx 30rpx;
+  gap: 20rpx;
+}
+
+.user-stat {
+  flex: 1;
+  background: rgba(255,255,255,0.15);
+  border-radius: 12rpx;
+  padding: 16rpx;
+  text-align: center;
+}
+
+.stat-val {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #fff;
+  display: block;
+}
+
+.stat-lbl {
+  font-size: 20rpx;
+  color: rgba(255,255,255,0.75);
+  display: block;
+  margin-top: 2rpx;
+}
+
+/* 通用区块 */
+.section { margin: 0 20rpx 20rpx; }
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+/* 打卡卡片 */
+.checkin-card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 28rpx 30rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.checkin-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+}
+
+.checkin-desc {
+  font-size: 22rpx;
+  color: #999;
+  display: block;
+  margin-top: 4rpx;
+}
+
+.checkin-btn {
+  background: linear-gradient(135deg, #f3514f, #ff6b6b);
+  color: #fff;
+  font-size: 26rpx;
+  border-radius: 36rpx;
+  padding: 14rpx 40rpx;
+  border: none;
+}
+
+.checkin-btn.done {
+  background: #ddd;
+  color: #999;
+}
+
+.checkin-btn::after { border: none; }
+
+/* 积分概览 */
+.score-row {
+  display: flex;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx 0;
+}
+
+.score-item {
+  flex: 1;
+  text-align: center;
+}
+
+.score-icon { font-size: 36rpx; display: block; }
+
+.score-val {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #f3514f;
+  display: block;
+  margin: 8rpx 0;
+}
+
+.score-lbl {
+  font-size: 20rpx;
+  color: #999;
+  display: block;
+}
+
+/* 功能菜单 */
+.menu-list {
+  background: #fff;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+
+.menu-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28rpx 30rpx;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.menu-item:last-child { border-bottom: none; }
+
+.menu-left {
+  display: flex;
+  align-items: center;
+}
+
+.menu-icon { font-size: 40rpx; margin-right: 20rpx; }
+
+.menu-title {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: bold;
+  display: block;
+}
+
+.menu-desc {
+  font-size: 22rpx;
+  color: #bbb;
+  display: block;
+  margin-top: 2rpx;
+}
+
+.menu-arrow { font-size: 36rpx; color: #ddd; }
+
+/* 关于 */
+.about-card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 40rpx;
+  text-align: center;
+}
+
+.about-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #66CDAA;
+  display: block;
+}
+
+.about-desc {
+  font-size: 24rpx;
+  color: #999;
+  display: block;
+  margin-top: 12rpx;
+  line-height: 1.6;
+}
+
+.about-version {
+  font-size: 20rpx;
+  color: #ccc;
+  display: block;
+  margin-top: 16rpx;
+}
+
+.bottom-safe { height: 40rpx; }

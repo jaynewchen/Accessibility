@@ -1,7 +1,111 @@
-<!--index.wxml-->
-<navigation-bar title="Weixin" back="{{false}}" color="black" background="#FFF"></navigation-bar>
-<scroll-view class="scrollarea" scroll-y type="list">
-  <view class="container">
-    Weixin
+<navigation-bar title="点亮灯途" back="{{false}}" color="white" background="#66CDAA"></navigation-bar>
+
+<scroll-view class="page" scroll-y enhanced show-scrollbar="{{false}}">
+
+  <!-- 欢迎横幅 -->
+  <view class="hero-banner">
+    <view class="hero-bg"></view>
+    <view class="hero-content">
+      <text class="hero-greeting">你好，{{userInfo.nickName}}</text>
+      <text class="hero-slogan">每一次点灯，都是照亮他人前行的路</text>
+      <view class="hero-stats">
+        <view class="hero-stat">
+          <text class="stat-num">{{userInfo.continuousDays}}</text>
+          <text class="stat-label">连续打卡</text>
+        </view>
+        <view class="hero-stat">
+          <text class="stat-num">{{userInfo.checkinDays}}</text>
+          <text class="stat-label">累计打卡</text>
+        </view>
+        <view class="hero-stat">
+          <text class="stat-num">{{stats.totalLights}}</text>
+          <text class="stat-label">完成点灯</text>
+        </view>
+      </view>
+    </view>
   </view>
+
+  <!-- 四类积分卡片 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">我的积分</text>
+      <text class="section-more" bindtap="goToMedals">查看勋章 ›</text>
+    </view>
+    <view class="score-grid">
+      <view class="score-card" wx:for="{{scoreCards}}" wx:key="type">
+        <view class="score-icon-wrap" style="background: {{item.color}}20;">
+          <text class="score-icon">{{item.icon}}</text>
+        </view>
+        <view class="score-info">
+          <text class="score-type">{{item.type}}</text>
+          <text class="score-num" style="color: {{item.color}};">{{item.score}}分</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 打卡记录 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">打卡日历</text>
+    </view>
+    <view class="checkin-card">
+      <view class="checkin-info">
+        <text class="checkin-label">连续打卡</text>
+        <text class="checkin-days">{{userInfo.continuousDays}} 天</text>
+        <text class="checkin-hint">连续第5天起每日+5积分</text>
+      </view>
+      <view class="checkin-action">
+        <button class="checkin-btn {{checkedInToday ? 'done' : ''}}" disabled="{{checkedInToday}}" bindtap="onCheckin">
+          {{checkedInToday ? '今日已打卡' : '立即打卡'}}
+        </button>
+      </view>
+    </view>
+    <!-- 周打卡指示器 -->
+    <view class="week-indicator">
+      <view class="day-dot {{checkedInToday ? 'done' : ''}}" wx:for="{{[1,2,3,4,5,6,7]}}" wx:key="*this">
+        <text class="dot-text">{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 最新勋章 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">最新勋章</text>
+      <text class="section-more" bindtap="goToMedals">查看全部 ›</text>
+    </view>
+    <view wx:if="{{latestMedals.length}}">
+      <!-- 已有勋章时展示 -->
+      <scroll-view class="medal-scroll" scroll-x>
+        <view class="medal-scroll-inner">
+          <view class="mini-medal" wx:for="{{latestMedals}}" wx:key="name">
+            <image class="mini-medal-img" src="{{item.img}}" mode="aspectFit" />
+            <text class="mini-medal-name">{{item.name}}</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+    <view wx:else class="empty-medal">
+      <text class="empty-medal-icon">🏅</text>
+      <text class="empty-medal-text">还没有获得勋章，快去完成点灯任务吧！</text>
+    </view>
+  </view>
+
+  <!-- 平台活动 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">平台活动</text>
+    </view>
+    <view class="activity-list">
+      <view class="activity-card" wx:for="{{activities}}" wx:key="id">
+        <view class="activity-tag" style="background: {{item.tagColor}};">{{item.tag}}</view>
+        <text class="activity-title">{{item.title}}</text>
+        <text class="activity-desc">{{item.desc}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部安全区 -->
+  <view class="bottom-safe"></view>
 </scroll-view>

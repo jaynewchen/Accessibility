@@ -1,66 +1,106 @@
-// pages/profile/profile.js
 Page({
-
-  /**
-   * 页面的初始数据
-   */
   data: {
-
+    userInfo: {
+      avatar: '',
+      nickName: '点亮者',
+      level: 1,
+      checkinDays: 0
+    },
+    checkedInToday: false,
+    checkinStreak: 0,
+    menuItems: [
+      { icon: '🏅', title: '勋章收藏夹', desc: '查看你获得的所有勋章', url: '/pages/medals/medals' },
+      { icon: '💡', title: '我的点灯', desc: '你帮助完成的点灯任务', url: '' },
+      { icon: '🙏', title: '我的求助', desc: '你发布的求助任务', url: '' },
+      { icon: '📝', title: '我的帖子', desc: '论坛发帖与回帖记录', url: '' }
+    ],
+    // 积分概览
+    scoreSummary: [
+      { type: '点灯达人', icon: '💡', score: 0 },
+      { type: '借力而行', icon: '🤝', score: 0 },
+      { type: '打卡达人', icon: '📅', score: 0 },
+      { type: '一呼百应', icon: '📣', score: 0 }
+    ]
   },
 
-  /**
-   * 生命周期函数--监听页面加载
-   */
-  onLoad(options) {
-
+  onLoad() {
+    this.loadUserData()
   },
 
-  /**
-   * 生命周期函数--监听页面初次渲染完成
-   */
-  onReady() {
-
-  },
-
-  /**
-   * 生命周期函数--监听页面显示
-   */
   onShow() {
-
+    this.checkTodayCheckin()
+    this.loadUserData()
   },
 
-  /**
-   * 生命周期函数--监听页面隐藏
-   */
-  onHide() {
-
+  loadUserData() {
+    const checkinDays = wx.getStorageSync('checkinDays') || 0
+    const checkinStreak = wx.getStorageSync('continuousDays') || 0
+    this.setData({
+      'userInfo.checkinDays': checkinDays,
+      checkinStreak
+    })
   },
 
-  /**
-   * 生命周期函数--监听页面卸载
-   */
-  onUnload() {
-
+  checkTodayCheckin() {
+    const lastCheckin = wx.getStorageSync('lastCheckinDate')
+    const today = this.getTodayStr()
+    this.setData({ checkedInToday: lastCheckin === today })
   },
 
-  /**
-   * 页面相关事件处理函数--监听用户下拉动作
-   */
-  onPullDownRefresh() {
-
+  getTodayStr() {
+    const d = new Date()
+    return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`
   },
 
-  /**
-   * 页面上拉触底事件的处理函数
-   */
-  onReachBottom() {
+  onCheckin() {
+    if (this.data.checkedInToday) return
 
+    const today = this.getTodayStr()
+    const lastDate = wx.getStorageSync('lastCheckinDate')
+    const yesterday = this.getYesterdayStr()
+
+    let streak = this.data.checkinStreak
+    if (lastDate === yesterday) {
+      streak += 1
+    } else {
+      streak = 1
+    }
+
+    const totalDays = (wx.getStorageSync('checkinDays') || 0) + 1
+    const bonusScore = Math.min(streak, 5)
+
+    wx.setStorageSync('lastCheckinDate', today)
+    wx.setStorageSync('continuousDays', streak)
+    wx.setStorageSync('checkinDays', totalDays)
+
+    this.setData({
+      checkedInToday: true,
+      checkinStreak: streak,
+      'userInfo.checkinDays': totalDays
+    })
+
+    wx.showToast({
+      title: `打卡成功！+${bonusScore}积分`,
+      icon: 'success'
+    })
   },
 
-  /**
-   * 用户点击右上角分享
-   */
-  onShareAppMessage() {
+  getYesterdayStr() {
+    const d = new Date()
+    d.setDate(d.getDate() - 1)
+    return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`
+  },
 
+  onMenuItemTap(e) {
+    const url = e.currentTarget.dataset.url
+    if (!url) {
+      wx.showToast({ title: '功能开发中', icon: 'none' })
+      return
+    }
+    wx.switchTab({ url })
+  },
+
+  goToMedals() {
+    wx.switchTab({ url: '/pages/medals/medals' })
   }
 })
